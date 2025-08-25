@@ -1,4 +1,5 @@
 "use client";
+
 import React from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import TypewriterHeading from "./TypewriterHeading";
@@ -8,6 +9,7 @@ import { Box, ShoppingCart, Tag, Search, Users } from "lucide-react";
 
 const Hero: React.FC = () => {
   const { scrollYProgress } = useScroll();
+
   const moveToCenter = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
   const fadeOut = useTransform(scrollYProgress, [0.4, 0.7], [1, 0]);
   const smoothMove = useSpring(moveToCenter, { stiffness: 20, damping: 12 });
@@ -20,14 +22,15 @@ const Hero: React.FC = () => {
     { icon: <Users className="text-purple-600 w-12 h-12" />, x: -30, y: 70, z: 30 },
   ];
 
+  const xValues = bubbles.map((b) => useTransform(smoothMove, [0, 1], [b.x, 0]));
+  const yValues = bubbles.map((b) => useTransform(smoothMove, [0, 1], [b.y, b.y + 100]));
+
   return (
     <section className="relative w-full h-screen flex flex-col items-center justify-center px-4 md:px-8 overflow-hidden bg-black">
-    
       <motion.div
         className="flex flex-col gap-6 items-center text-center z-10"
         style={{ opacity: fadeOut }}
       >
-
         <h1 className="text-[18px] md:text-2xl font-semibold text-gray-600">
           Meet 3DIMLI
         </h1>
@@ -53,8 +56,8 @@ const Hero: React.FC = () => {
         <motion.div
           key={idx}
           style={{
-            x: useTransform(smoothMove, [0, 1], [b.x, 0]),
-            y: useTransform(smoothMove, [0, 1], [b.y, b.y + 100]), // move downward instead of upward
+            x: xValues[idx],
+            y: yValues[idx],
             opacity: fadeOut,
             zIndex: b.z,
           }}
