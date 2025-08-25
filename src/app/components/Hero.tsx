@@ -14,6 +14,7 @@ const Hero: React.FC = () => {
   const fadeOut = useTransform(scrollYProgress, [0.4, 0.7], [1, 0]);
   const smoothMove = useSpring(moveToCenter, { stiffness: 20, damping: 12 });
 
+
   const bubbles = [
     { icon: <Box className="text-indigo-600 w-12 h-12" />, x: -450, y: -150, z: 50 },
     { icon: <ShoppingCart className="text-emerald-600 w-12 h-12" />, x: 300, y: -190, z: 40 },
@@ -22,8 +23,22 @@ const Hero: React.FC = () => {
     { icon: <Users className="text-purple-600 w-12 h-12" />, x: -30, y: 70, z: 30 },
   ];
 
-  const xValues = bubbles.map((b) => useTransform(smoothMove, [0, 1], [b.x, 0]));
-  const yValues = bubbles.map((b) => useTransform(smoothMove, [0, 1], [b.y, b.y + 100]));
+ 
+  const xValues = [
+    useTransform(smoothMove, [0, 1], [bubbles[0].x, 0]),
+    useTransform(smoothMove, [0, 1], [bubbles[1].x, 0]),
+    useTransform(smoothMove, [0, 1], [bubbles[2].x, 0]),
+    useTransform(smoothMove, [0, 1], [bubbles[3].x, 0]),
+    useTransform(smoothMove, [0, 1], [bubbles[4].x, 0]),
+  ];
+
+  const yValues = [
+    useTransform(smoothMove, [0, 1], [bubbles[0].y, bubbles[0].y + 100]),
+    useTransform(smoothMove, [0, 1], [bubbles[1].y, bubbles[1].y + 100]),
+    useTransform(smoothMove, [0, 1], [bubbles[2].y, bubbles[2].y + 100]),
+    useTransform(smoothMove, [0, 1], [bubbles[3].y, bubbles[3].y + 100]),
+    useTransform(smoothMove, [0, 1], [bubbles[4].y, bubbles[4].y + 100]),
+  ];
 
   return (
     <section className="relative w-full h-screen flex flex-col items-center justify-center px-4 md:px-8 overflow-hidden bg-black">
